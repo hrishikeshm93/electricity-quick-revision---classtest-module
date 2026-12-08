@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 11: Electricity — Class 10 Interactive Revision Module</title>
+  <!-- Tailwind CSS CDN with Class-based Dark Mode -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 4s ease-in-out infinite',
+            'glow': 'glow 2.2s ease-in-out infinite alternate',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            glow: {
+              '0%': { boxShadow: '0 0 18px rgba(250, 204, 21, 0.45), 0 0 36px rgba(56, 189, 248, 0.25)' },
+              '100%': { boxShadow: '0 0 32px rgba(250, 204, 21, 0.9), 0 0 56px rgba(56, 189, 248, 0.45)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth SVG current flow & entrance animations */
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -40;
+      }
+    }
+    .animate-flow {
+      stroke-dasharray: 8 12;
+      animation: dashFlow 1.2s linear infinite;
+    }
+    .fade-in {
+      animation: fadeIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom range slider styling */
+    input[type="range"] {
+      accent-color: #4f46e5;
+    }
+    /* Hide scrollbar for horizontal topic strip on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased selection:bg-amber-200 selection:text-indigo-950 overflow-x-hidden transition-colors duration-300">
+
+  <!-- ===================================================================== -->
+  <!-- 1. ANIMATED ELECTRICITY LANDING PAGE                                  -->
+  <!-- ===================================================================== -->
+  <section id="landing-page" class="relative min-h-screen w-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-950 text-white overflow-hidden px-4 py-10">
+    <!-- Interactive Canvas: Animated Circuit Traces, Current Pulses & Floating Electricity Symbols -->
+    <canvas id="landing-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+    <!-- Ambient Radial Glows -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-amber-400/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Main Hero Glass Card -->
+    <div class="relative z-10 max-w-3xl w-full text-center bg-slate-900/65 backdrop-blur-xl border border-cyan-400/25 rounded-3xl p-5 sm:p-12 shadow-[0_20px_70px_rgba(0,0,0,0.65)] fade-in">
+      <!-- Top Syllabus Pill -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-300 text-xs sm:text-sm font-semibold tracking-wide uppercase mb-5 sm:mb-6">
+        <span class="animate-pulse">⚡</span> NCERT Class 10 Science • Chapter 11
+      </div>
+
+      <!-- Animated Glowing Bulb Emblem -->
+      <div class="flex justify-center mb-5 sm:mb-6">
+        <div class="relative w-20 h-20 sm:w-28 sm:h-28 flex items-center justify-center rounded-full bg-gradient-to-tr from-amber-400 via-yellow-300 to-cyan-200 shadow-lg animate-float animate-glow">
+          <svg class="w-12 h-12 sm:w-16 sm:h-16 text-indigo-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18h6" />
+            <path d="M10 22h4" />
+            <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" fill="#FEF08A" />
+            <path d="M12 8v5" stroke="#B45309" stroke-width="2.2" />
+            <path d="M9.5 11.5L12 9l2.5 2.5" stroke="#B45309" stroke-width="2.2" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Title -->
+      <h1 class="font-display text-3xl sm:text-6xl font-extrabold tracking-tight mb-3 bg-gradient-to-r from-amber-200 via-white to-cyan-300 bg-clip-text text-transparent break-words">
+        ELECTRICITY
+      </h1>
+      <p class="text-sm sm:text-xl text-blue-100/90 font-medium mb-6 sm:mb-7 px-1">
+        Interactive Visual Revision Module &amp; Classroom Assessment
+      </p>
+
+      <!-- Feature Highlights -->
+      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-7 sm:mb-9 text-xs sm:text-sm">
+        <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-cyan-200">📘 8 NCERT Topics</span>
+        <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-amber-200">🔬 Live Circuit Simulators</span>
+        <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-emerald-200">🧮 Step-by-Step Numericals</span>
+        <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-pink-200">🖥️ 10-Mark Classroom Test</span>
+      </div>
+
+      <!-- Enter Button -->
+      <button id="enter-btn" onclick="enterModule()" class="group relative inline-flex items-center justify-center gap-2.5 sm:gap-3 w-full sm:w-auto px-6 sm:px-11 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 text-indigo-950 font-display font-extrabold text-base sm:text-xl shadow-[0_10px_30px_rgba(250,204,21,0.35)] hover:shadow-[0_14px_40px_rgba(250,204,21,0.6)] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer">
+        <span>Enter Revision Module</span>
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-200 group-hover:translate-x-1.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </button>
+
+      <!-- Creation Credit -->
+      <div class="mt-7 sm:mt-8 pt-5 sm:pt-6 border-t border-white/15">
+        <p class="text-xs sm:text-sm text-blue-200/90">
+          Created by <span class="font-bold text-amber-300 tracking-wide">Hrishikesh M (PGT Physics)</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MAIN APPLICATION SHELL (HIDDEN UNTIL ENTER IS CLICKED)             -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col">
+
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors duration-300">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
+        <!-- Brand / Home -->
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <button onclick="goHome()" title="Back to Landing Page" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow hover:scale-105 transition cursor-pointer shrink-0">
+            <span class="text-lg sm:text-xl">⚡</span>
+          </button>
+          <div class="min-w-0">
+            <h2 class="font-display font-bold text-sm sm:text-lg text-indigo-950 dark:text-white leading-tight truncate">Ch 11: Electricity</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 hidden md:block">NCERT Class 10 • Interactive Revision Module</p>
+          </div>
+        </div>
+
+        <!-- Right Controls: Progress + Light/Dark Theme Switch + 10-Mark Test -->
+        <div class="flex items-center gap-1.5 sm:gap-4 shrink-0">
+          <!-- Progress Bar -->
+          <div class="text-right hidden sm:block">
+            <div class="text-xs font-semibold text-slate-600 dark:text-slate-300">
+              Progress: <span id="progress-text" class="text-indigo-600 dark:text-amber-400 font-bold">1 / 8</span>
+            </div>
+            <div class="w-28 md:w-36 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mt-1">
+              <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 12.5%;"></div>
+            </div>
+          </div>
+
+          <!-- Light / Dark Theme Toggle Switch -->
+          <button id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Light and Dark Theme" class="relative inline-flex items-center gap-1 p-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-inner transition-colors cursor-pointer">
+            <span id="theme-light-pill" class="px-2 sm:px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 bg-white text-amber-600 shadow-sm transition-all">
+              <span>☀️</span><span class="hidden md:inline">Light</span>
+            </span>
+            <span id="theme-dark-pill" class="px-2 sm:px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 text-slate-500 dark:text-slate-400 transition-all">
+              <span>🌙</span><span class="hidden md:inline">Dark</span>
+            </span>
+          </button>
+
+          <!-- Quick Test Button in Header -->
+          <button id="header-test-btn" onclick="openTestSection()" class="px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1 sm:gap-1.5 transition cursor-pointer bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-300 dark:hover:bg-slate-700">
+            <span id="header-test-icon">🔒</span>
+            <span class="hidden sm:inline">10-Mark Test</span>
+            <span class="sm:hidden">Test</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Horizontal Topic Navigation Strip -->
+      <div id="mobile-topic-strip" class="lg:hidden border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 px-3 py-2 flex gap-2 overflow-x-auto no-scrollbar">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </header>
+
+    <!-- Main Layout: Sidebar (Desktop) + Content Area -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col lg:flex-row gap-5 sm:gap-6">
+
+      <!-- Desktop Sidebar Navigation -->
+      <aside class="hidden lg:block w-72 shrink-0">
+        <div class="sticky top-24 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 transition-colors duration-300">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-2 mb-3">NCERT Topics</h3>
+          <nav id="desktop-topic-nav" class="space-y-1.5">
+            <!-- Populated dynamically via JS -->
+          </nav>
+
+          <!-- Test Unlock Card in Sidebar -->
+          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <button id="sidebar-test-btn" onclick="openTestSection()" class="w-full p-3.5 rounded-xl text-left flex items-center justify-between gap-2 transition cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+              <div>
+                <div class="text-sm font-bold flex items-center gap-1.5">
+                  <span id="sidebar-test-icon">🔒</span> Quick Class Test
+                </div>
+                <div id="sidebar-test-sub" class="text-xs mt-0.5 text-slate-500 dark:text-slate-400">Revise all 8 topics to unlock</div>
+              </div>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-white/90 dark:bg-slate-900 text-slate-700 dark:text-slate-200">10 M</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Container -->
+      <main class="flex-1 min-w-0">
+
+        <!-- =============================================================== -->
+        <!-- REVISION VIEW                                                   -->
+        <!-- =============================================================== -->
+        <div id="revision-view" class="space-y-6 fade-in">
+          <!-- Dynamic Topic Content Injected Here -->
+          <div id="topic-content"></div>
+
+          <!-- Bottom Previous / Next Navigation Bar -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 flex items-center justify-between gap-2 sm:gap-3 shadow-sm transition-colors">
+            <button id="prev-topic-btn" onclick="changeTopic(-1)" class="px-3.5 sm:px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer flex items-center gap-1.5">
+              <span>←</span> <span>Previous</span>
+            </button>
+
+            <div class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 text-center" id="topic-counter-label">Topic 1 of 8</div>
+
+            <button id="next-topic-btn" onclick="changeTopic(1)" class="px-4 sm:px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-semibold text-xs sm:text-sm shadow hover:shadow-md hover:brightness-105 transition cursor-pointer flex items-center gap-1.5">
+              <span id="next-topic-label">Next Topic</span> <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- 10-MARK CLASSROOM LED PANEL TEST VIEW                           -->
+        <!-- =============================================================== -->
+        <div id="test-view" class="hidden space-y-6 fade-in">
+          <!-- Test Header Banner -->
+          <div class="bg-gradient-to-r from-indigo-700 via-blue-700 to-cyan-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-2">
+                  <span>🖥️</span> Class 10 • Chapter 11: Electricity
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold">Quick Class Test</h2>
+                <p id="test-subtitle" class="text-blue-100 text-sm sm:text-base mt-1">
+                  Read each question carefully and write your answers in your notebook. Detailed step-by-step answers can be revealed after viewing all 7 questions.
+                </p>
+              </div>
+              <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl px-5 py-3 text-center">
+                <div class="text-xs uppercase tracking-wider text-blue-100">Total Marks</div>
+                <div class="font-display text-3xl font-extrabold text-amber-300">10</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Question Display Container (Read-Only for LED Panel) -->
+          <div id="test-question-container"></div>
+
+          <!-- One-by-One Detailed Answers Container (Revealed after viewing all questions) -->
+          <div id="test-answers-container" class="hidden space-y-6"></div>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- Footer with Creation Credit -->
+    <footer class="mt-auto bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-5 px-4 text-center transition-colors">
+      <p class="text-sm text-slate-600 dark:text-slate-400">
+        NCERT Class 10 Science • Chapter 11: Electricity • Interactive Revision Module
+      </p>
+      <p class="text-sm font-semibold text-indigo-700 dark:text-amber-400 mt-1">
+        Created by Hrishikesh M (PGT Physics)
+      </p>
+    </footer>
+  </div>
+
+  <!-- Custom Toast Notification (No alert() used anywhere) -->
+  <div id="toast-box" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm z-50 hidden bg-slate-900 dark:bg-slate-800 text-white px-4 sm:px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 fade-in">
+    <span id="toast-icon" class="text-xl shrink-0">⚡</span>
+    <span id="toast-msg" class="text-xs sm:text-sm font-medium leading-snug"></span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: ELECTRICITY CANVAS, THEME TOGGLE, TOPICS & LED TEST       -->
+  <!-- ===================================================================== -->
+  <script>
+    /* =======================================================================
+       1. ELECTRICITY-THEMED ANIMATED LANDING PAGE CANVAS
+          - Circuit traces with pulsing current sparks
+          - Floating glowing electricity elements: Lightning Bolts, Resistors,
+            Filament Bulbs, Batteries, Electrons (e⁻), and Ohm (Ω) symbols
+       ======================================================================= */
+    (function initElectricityLandingCanvas() {
+      const canvas = document.getElementById('landing-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0, height = 0;
+      let traces = [];
+      let elements = [];
+
+      const elementTypes = ['bolt', 'resistor', 'bulb', 'battery', 'electron', 'ohm'];
+
+      function createCircuitTraces() {
+        traces = [];
+        const numTraces = Math.max(8, Math.floor(width / 150));
+        for (let i = 0; i < numTraces; i++) {
+          const isHorizontal = i % 2 === 0;
+          const points = [];
+          if (isHorizontal) {
+            let x = 0;
+            let y = ((i + 1) / (numTraces + 1)) * height;
+            points.push({ x, y });
+            while (x < width) {
+              const segLen = 90 + Math.random() * 140;
+              x += segLen;
+              points.push({ x, y });
+              if (x < width && Math.random() > 0.35) {
+                y += (Math.random() > 0.5 ? 1 : -1) * (35 + Math.random() * 45);
+                y = Math.max(40, Math.min(height - 40, y));
+                points.push({ x, y });
+              }
+            }
+          } else {
+            let x = ((i + 1) / (numTraces + 1)) * width;
+            let y = 0;
+            points.push({ x, y });
+            while (y < height) {
+              const segLen = 90 + Math.random() * 140;
+              y += segLen;
+              points.push({ x, y });
+              if (y < height && Math.random() > 0.35) {
+                x += (Math.random() > 0.5 ? 1 : -1) * (35 + Math.random() * 45);
+                x = Math.max(40, Math.min(width - 40, x));
+                points.push({ x, y });
+              }
+            }
+          }
+          traces.push({
+            points,
+            pulsePos: Math.random(),
+            pulseSpeed: 0.002 + Math.random() * 0.0025,
+            color: i % 3 === 0 ? '#FACC15' : '#38BDF8'
+          });
+        }
+      }
+
+      function createFloatingElements() {
+        elements = [];
+        const count = Math.min(26, Math.max(14, Math.floor((width * height) / 48000)));
+        for (let i = 0; i < count; i++) {
+          const type = elementTypes[i % elementTypes.length];
+          elements.push({
+            type,
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.55,
+            vy: -0.25 - Math.random() * 0.45, // Gently drift upward like energized charges
+            size: 16 + Math.random() * 12,
+            angle: (Math.random() - 0.5) * 0.4,
+            vAngle: (Math.random() - 0.5) * 0.006,
+            alpha: 0.28 + Math.random() * 0.32,
+            color: i % 2 === 0 ? '#FACC15' : '#38BDF8'
+          });
+        }
+      }
+
+      function drawElectricitySymbol(el) {
+        ctx.save();
+        ctx.translate(el.x, el.y);
+        ctx.rotate(el.angle);
+        ctx.globalAlpha = el.alpha;
+        ctx.strokeStyle = el.color;
+        ctx.fillStyle = el.color;
+        ctx.shadowColor = el.color;
+        ctx.shadowBlur = 14;
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        const s = el.size;
+
+        if (el.type === 'bolt') {
+          // Sharp Lightning Bolt
+          ctx.beginPath();
+          ctx.moveTo(s * 0.15, -s * 0.85);
+          ctx.lineTo(-s * 0.45, s * 0.08);
+          ctx.lineTo(0, s * 0.08);
+          ctx.lineTo(-s * 0.2, s * 0.85);
+          ctx.lineTo(s * 0.5, -s * 0.1);
+          ctx.lineTo(s * 0.05, -s * 0.1);
+          ctx.closePath();
+          ctx.fill();
+        } else if (el.type === 'resistor') {
+          // NCERT Resistor Zigzag
+          ctx.beginPath();
+          ctx.moveTo(-s * 1.1, 0);
+          ctx.lineTo(-s * 0.65, 0);
+          ctx.lineTo(-s * 0.45, -s * 0.38);
+          ctx.lineTo(-s * 0.15, s * 0.38);
+          ctx.lineTo(s * 0.15, -s * 0.38);
+          ctx.lineTo(s * 0.45, s * 0.38);
+          ctx.lineTo(s * 0.65, 0);
+          ctx.lineTo(s * 1.1, 0);
+          ctx.stroke();
+        } else if (el.type === 'bulb') {
+          // Glowing Electric Bulb Outline
+          ctx.beginPath();
+          ctx.arc(0, -s * 0.2, s * 0.52, Math.PI * 0.78, Math.PI * 0.22, false);
+          ctx.lineTo(s * 0.24, s * 0.45);
+          ctx.lineTo(-s * 0.24, s * 0.45);
+          ctx.closePath();
+          ctx.stroke();
+          // Filament & base
+          ctx.beginPath();
+          ctx.moveTo(-s * 0.18, s * 0.62);
+          ctx.lineTo(s * 0.18, s * 0.62);
+          ctx.moveTo(-s * 0.15, -s * 0.15);
+          ctx.lineTo(0, -s * 0.32);
+          ctx.lineTo(s * 0.15, -s * 0.15);
+          ctx.stroke();
+        } else if (el.type === 'battery') {
+          // Electric Cell (+ long, - short)
+          ctx.beginPath();
+          ctx.moveTo(-s * 0.85, 0);
+          ctx.lineTo(-s * 0.22, 0);
+          ctx.moveTo(-s * 0.22, -s * 0.55);
+          ctx.lineTo(-s * 0.22, s * 0.55);
+          ctx.moveTo(s * 0.22, -s * 0.28);
+          ctx.lineTo(s * 0.22, s * 0.28);
+          ctx.moveTo(s * 0.22, 0);
+          ctx.lineTo(s * 0.85, 0);
+          ctx.stroke();
+        } else if (el.type === 'electron') {
+          // Electron particle e⁻
+          ctx.beginPath();
+          ctx.arc(0, 0, s * 0.55, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.font = `bold ${Math.round(s * 0.65)}px Outfit, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('e⁻', 0, 1);
+        } else if (el.type === 'ohm') {
+          // Ohm symbol Ω
+          ctx.font = `bold ${Math.round(s * 1.1)}px Outfit, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('Ω', 0, 0);
+        }
+
+        ctx.restore();
+      }
+
+      function drawTraces() {
+        for (const tr of traces) {
+          if (tr.points.length < 2) continue;
+
+          // Subtle schematic track
+          ctx.save();
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.12)';
+          ctx.lineWidth = 1.5;
+          ctx.moveTo(tr.points[0].x, tr.points[0].y);
+          for (let i = 1; i < tr.points.length; i++) {
+            ctx.lineTo(tr.points[i].x, tr.points[i].y);
+          }
+          ctx.stroke();
+
+          // Circuit solder nodes at corners
+          ctx.fillStyle = 'rgba(125, 211, 252, 0.22)';
+          for (let i = 1; i < tr.points.length - 1; i++) {
+            ctx.beginPath();
+            ctx.arc(tr.points[i].x, tr.points[i].y, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Traveling Electric Current Spark along the trace
+          tr.pulsePos += tr.pulseSpeed;
+          if (tr.pulsePos > 1) tr.pulsePos = 0;
+
+          const segCount = tr.points.length - 1;
+          const exactIdx = tr.pulsePos * segCount;
+          const idx = Math.min(segCount - 1, Math.floor(exactIdx));
+          const frac = exactIdx - idx;
+          const p1 = tr.points[idx];
+          const p2 = tr.points[idx + 1];
+          const px = p1.x + (p2.x - p1.x) * frac;
+          const py = p1.y + (p2.y - p1.y) * frac;
+
+          ctx.shadowColor = tr.color;
+          ctx.shadowBlur = 12;
+          ctx.fillStyle = tr.color;
+          ctx.beginPath();
+          ctx.arc(px, py, 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        createCircuitTraces();
+        createFloatingElements();
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        drawTraces();
+
+        for (const el of elements) {
+          el.x += el.vx;
+          el.y += el.vy;
+          el.angle += el.vAngle;
+
+          if (el.y < -40) {
+            el.y = height + 40;
+            el.x = Math.random() * width;
+          }
+          if (el.x < -40) el.x = width + 40;
+          if (el.x > width + 40) el.x = -40;
+
+          drawElectricitySymbol(el);
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      animate();
+    })();
+
+    /* =======================================================================
+       2. LIGHT / DARK THEME TOGGLE LOGIC
+       ======================================================================= */
+    let isDarkTheme = false;
+
+    function toggleTheme() {
+      isDarkTheme = !isDarkTheme;
+      const htmlEl = document.documentElement;
+      const lightPill = document.getElementById('theme-light-pill');
+      const darkPill = document.getElementById('theme-dark-pill');
+
+      if (isDarkTheme) {
+        htmlEl.classList.add('dark');
+        lightPill.className = 'px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 text-slate-400 transition-all';
+        darkPill.className = 'px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 bg-indigo-600 text-white shadow-sm transition-all';
+        showToast('Dark Theme activated', '🌙');
+      } else {
+        htmlEl.classList.remove('dark');
+        lightPill.className = 'px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 bg-white text-amber-600 shadow-sm transition-all';
+        darkPill.className = 'px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 text-slate-500 transition-all';
+        showToast('Light Theme activated', '☀️');
+      }
+    }
+
+    /* =======================================================================
+       3. TOAST NOTIFICATION HELPER
+       ======================================================================= */
+    let toastTimer = null;
+    function showToast(message, icon = '⚡') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3400);
+    }
+
+    /* =======================================================================
+       4. REVISION TOPICS DATA (ALL 8 NCERT CHAPTER 11 TOPICS — DARK/LIGHT READY)
+       ======================================================================= */
+    const topics = [
+      {
+        id: 0,
+        code: '11.1',
+        shortTitle: 'Current & Circuit',
+        title: '11.1 Electric Current and Circuit',
+        render: () => `
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 p-6 sm:p-7 text-white">
+              <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">Topic 11.1</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2">Electric Current and Circuit</h2>
+              <p class="text-blue-100 text-sm sm:text-base mt-1">Understanding how electric charge flows through a closed path.</p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+              <div class="grid md:grid-cols-2 gap-4">
+                <div class="p-5 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/60">
+                  <h3 class="font-bold text-indigo-900 dark:text-blue-300 text-lg mb-2">🔌 What is an Electric Circuit?</h3>
+                  <p class="text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                    A <strong>continuous and closed path</strong> of an electric current is called an electric circuit. If the switch is OFF (open), the path breaks and current stops flowing.
+                  </p>
+                </div>
+                <div class="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-900/60">
+                  <h3 class="font-bold text-amber-900 dark:text-amber-300 text-lg mb-2">⚡ What is Electric Current (I)?</h3>
+                  <p class="text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                    Electric current is the <strong>rate of flow of electric charges</strong> (amount of charge flowing through a cross-section in 1 second).
+                  </p>
+                </div>
+              </div>
+
+              <!-- Formula Box -->
+              <div class="p-6 rounded-2xl bg-gradient-to-r from-indigo-900 to-blue-900 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                  <div class="text-xs uppercase tracking-widest text-amber-300 font-bold mb-1">Must-Remember Formula</div>
+                  <div class="font-display text-3xl sm:text-4xl font-extrabold tracking-wide">
+                    I = Q / t <span class="text-amber-300 text-xl sm:text-2xl mx-2">or</span> Q = I × t
+                  </div>
+                  <div class="text-xs sm:text-sm text-blue-200 mt-2">
+                    <strong>I</strong> = Current (Ampere, A) &nbsp;|&nbsp; <strong>Q</strong> = Charge (Coulomb, C) &nbsp;|&nbsp; <strong>t</strong> = Time (second, s)
+                  </div>
+                </div>
+                <div class="bg-white/10 border border-white/20 rounded-2xl p-4 text-sm space-y-1 w-full md:w-auto">
+                  <div>✅ <strong>1 Ampere (1 A)</strong> = 1 C / 1 s</div>
+                  <div>✅ <strong>1 mA</strong> = 10⁻³ A &nbsp;|&nbsp; <strong>1 µA</strong> = 10⁻⁶ A</div>
+                  <div>✅ <strong>1 Coulomb</strong> ≈ 6 × 10¹⁸ electrons</div>
+                  <div>✅ Charge on 1 electron = <strong>1.6 × 10⁻¹⁹ C</strong></div>
+                </div>
+              </div>
+
+              <!-- Interactive Circuit Diagram (Switch ON/OFF) -->
+              <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <div>
+                    <h3 class="font-bold text-slate-900 dark:text-white text-lg">🔬 Interactive Circuit Diagram (NCERT Fig. 11.1)</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Click the switch button to turn the circuit ON or OFF and watch the direction of current!</p>
+                  </div>
+                  <button id="t1-switch-btn" onclick="toggleCircuit1()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-sm shadow hover:bg-emerald-700 transition cursor-pointer">
+                    Switch: ON (Closed)
+                  </button>
+                </div>
+
+                <!-- High-contrast schematic board in both light and dark modes -->
+                <div class="bg-white dark:bg-slate-100 rounded-2xl border border-slate-200 dark:border-slate-600 p-4 flex justify-center">
+                  <svg viewBox="0 0 520 230" class="w-full max-w-lg h-auto">
+                    <rect x="60" y="45" width="400" height="140" rx="10" fill="none" stroke="#334155" stroke-width="3.5" />
+                    <rect id="t1-current-flow" x="60" y="45" width="400" height="140" rx="10" fill="none" stroke="#F59E0B" stroke-width="4" class="animate-flow" />
+
+                    <!-- Electric Bulb -->
+                    <circle id="t1-bulb-glow" cx="260" cy="45" r="26" fill="#FEF08A" opacity="0.85" />
+                    <circle cx="260" cy="45" r="16" fill="#FDE047" stroke="#334155" stroke-width="2.5" id="t1-bulb-circle" />
+                    <path d="M252 45 Q260 32 268 45 Q260 54 252 45" fill="none" stroke="#B45309" stroke-width="2" />
+                    <text x="260" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">Electric Bulb</text>
+
+                    <!-- Ammeter -->
+                    <circle cx="460" cy="115" r="22" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="3" />
+                    <text x="460" y="121" text-anchor="middle" font-size="18" font-weight="800" fill="#1D4ED8">A</text>
+                    <text x="488" y="95" font-size="13" font-weight="700" fill="#DC2626">+</text>
+                    <text x="488" y="142" font-size="15" font-weight="700" fill="#2563EB">−</text>
+                    <text x="415" y="119" text-anchor="end" font-size="12" font-weight="600" fill="#1E40AF">Ammeter</text>
+
+                    <!-- Battery -->
+                    <rect x="115" y="172" width="52" height="26" fill="#FFFFFF" />
+                    <line x1="125" y1="168" x2="125" y2="202" stroke="#DC2626" stroke-width="3.5" />
+                    <line x1="138" y1="176" x2="138" y2="194" stroke="#1E293B" stroke-width="5" />
+                    <line x1="150" y1="168" x2="150" y2="202" stroke="#DC2626" stroke-width="3.5" />
+                    <line x1="163" y1="176" x2="163" y2="194" stroke="#1E293B" stroke-width="5" />
+                    <text x="112" y="173" font-size="14" font-weight="800" fill="#DC2626">+</text>
+                    <text x="172" y="173" font-size="14" font-weight="800" fill="#1E293B">−</text>
+                    <text x="144" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Battery (Cell)</text>
+
+                    <!-- Plug Key -->
+                    <rect x="330" y="172" width="46" height="26" fill="#FFFFFF" />
+                    <path d="M336 172 A 14 14 0 0 0 336 198" fill="none" stroke="#334155" stroke-width="3" />
+                    <path d="M370 172 A 14 14 0 0 1 370 198" fill="none" stroke="#334155" stroke-width="3" />
+                    <circle id="t1-key-dot" cx="353" cy="185" r="5" fill="#10B981" />
+                    <text x="353" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Plug Key (K)</text>
+
+                    <text x="20" y="118" font-size="13" font-weight="800" fill="#D97706">I ↑</text>
+                  </svg>
+                </div>
+
+                <div class="mt-4 grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                  <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-200">
+                    <strong>📌 Ammeter:</strong> Measures electric current. Always connected in <strong>SERIES</strong>.
+                  </div>
+                  <div class="p-3 rounded-xl bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800/60 text-purple-900 dark:text-purple-200">
+                    <strong>📌 Direction of Current:</strong> Taken from <strong>+ to −</strong> terminal (opposite to electron flow).
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step-by-Step Solved Numerical (NCERT Example 11.1) -->
+              <div class="p-5 sm:p-6 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1">Step-by-Step Solved Example (NCERT Ex. 11.1)</div>
+                <p class="font-semibold text-slate-900 dark:text-white mb-3">
+                  Q: A current of 0.5 A is drawn by a filament of an electric bulb for 10 minutes. Find the amount of electric charge that flows through the circuit.
+                </p>
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-amber-200 dark:border-slate-700 space-y-1.5 text-sm text-slate-800 dark:text-slate-200">
+                  <div><strong>Step 1 (Given):</strong> Current, I = 0.5 A &nbsp;|&nbsp; Time, t = 10 min = 10 × 60 = <strong>600 s</strong> (Always convert minutes to seconds!)</div>
+                  <div><strong>Step 2 (Formula):</strong> Q = I × t</div>
+                  <div><strong>Step 3 (Calculate):</strong> Q = 0.5 A × 600 s = <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 font-bold">300 C</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 1,
+        code: '11.2',
+        shortTitle: 'Potential Difference',
+        title: '11.2 Electric Potential & Potential Difference',
+        render: () => `
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
+            <div class="bg-gradient-to-r from-violet-600 to-purple-600 p-6 sm:p-7 text-white">
+              <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">Topic 11.2</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2">Electric Potential &amp; Potential Difference</h2>
+              <p class="text-purple-100 text-sm sm:text-base mt-1">Why do electrons move in a wire? Because of electric pressure!</p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+              <div class="p-5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-800/60 flex flex-col sm:flex-row items-center gap-5">
+                <div class="text-5xl shrink-0">🚰</div>
+                <div>
+                  <h3 class="font-bold text-violet-950 dark:text-violet-200 text-lg mb-1">Easy Analogy: Water Flow!</h3>
+                  <p class="text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                    Just like water flows from a <strong>higher tank to a lower tank</strong> due to pressure difference, electric charges flow in a wire only when there is a <strong>Potential Difference (V)</strong> — also called electric pressure. A <strong>cell or battery</strong> creates this potential difference!
+                  </p>
+                </div>
+              </div>
+
+              <div class="p-6 rounded-2xl bg-gradient-to-r from-purple-900 to-indigo-900 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                  <div class="text-xs uppercase tracking-widest text-amber-300 font-bold mb-1">Key Formula</div>
+                  <div class="font-display text-3xl sm:text-4xl font-extrabold">
+                    V = W / Q <span class="text-amber-300 text-xl mx-2">or</span> W = V × Q
+                  </div>
+                  <div class="text-xs sm:text-sm text-purple-200 mt-2">
+                    <strong>V</strong> = Potential Difference (Volt, V) &nbsp;|&nbsp; <strong>W</strong> = Work Done (Joule, J) &nbsp;|&nbsp; <strong>Q</strong> = Charge (Coulomb, C)
+                  </div>
+                </div>
+                <div class="bg-white/10 border border-white/20 rounded-2xl p-4 text-sm space-y-1.5 w-full md:w-auto">
+                  <div>✅ <strong>SI Unit:</strong> Volt (V)</div>
+                  <div>✅ <strong>1 Volt</strong> = 1 Joule / 1 Coulomb (1 J C⁻¹)</div>
+                  <div>✅ <strong>Device:</strong> Voltmeter (Always in <strong>PARALLEL</strong>)</div>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h3 class="font-bold text-slate-900 dark:text-white text-lg mb-3">📊 How is a Voltmeter Connected?</h3>
+                <div class="bg-white dark:bg-slate-100 rounded-2xl border border-slate-200 dark:border-slate-600 p-4 flex justify-center">
+                  <svg viewBox="0 0 460 175" class="w-full max-w-md h-auto">
+                    <line x1="40" y1="60" x2="155" y2="60" stroke="#334155" stroke-width="3" />
+                    <line x1="305" y1="60" x2="420" y2="60" stroke="#334155" stroke-width="3" />
+                    <polyline points="155,60 168,45 182,75 196,45 210,75 224,45 238,75 252,45 266,75 280,45 294,60 305,60" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linejoin="round" />
+                    <text x="230" y="32" text-anchor="middle" font-size="14" font-weight="700" fill="#312E81">Resistor (R)</text>
+                    <circle cx="130" cy="60" r="5" fill="#DC2626" />
+                    <circle cx="330" cy="60" r="5" fill="#DC2626" />
+                    <text x="122" y="48" font-size="13" font-weight="800" fill="#DC2626">X</text>
+                    <text x="334" y="48" font-size="13" font-weight="800" fill="#DC2626">Y</text>
+
+                    <polyline points="130,60 130,130 205,130" fill="none" stroke="#7C3AED" stroke-width="3" />
+                    <polyline points="255,130 330,130 330,60" fill="none" stroke="#7C3AED" stroke-width="3" />
+                    <circle cx="230" cy="130" r="24" fill="#F5F3FF" stroke="#7C3AED" stroke-width="3" />
+                    <text x="230" y="137" text-anchor="middle" font-size="20" font-weight="800" fill="#6D28D9">V</text>
+                    <text x="195" y="122" font-size="14" font-weight="800" fill="#DC2626">+</text>
+                    <text x="260" y="122" font-size="15" font-weight="800" fill="#2563EB">−</text>
+                    <text x="230" y="169" text-anchor="middle" font-size="12" font-weight="700" fill="#6D28D9">Voltmeter connected in PARALLEL across X &amp; Y</text>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="p-5 sm:p-6 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1">Step-by-Step Solved Example (NCERT Ex. 11.2)</div>
+                <p class="font-semibold text-slate-900 dark:text-white mb-3">
+                  Q: How much work is done in moving a charge of 2 C across two points having a potential difference of 12 V?
+                </p>
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-amber-200 dark:border-slate-700 space-y-1.5 text-sm text-slate-800 dark:text-slate-200">
+                  <div><strong>Step 1 (Given):</strong> Charge Q = 2 C, Potential Difference V = 12 V</div>
+                  <div><strong>Step 2 (Formula):</strong> W = V × Q</div>
+                  <div><strong>Step 3 (Calculate):</strong> W = 12 V × 2 C = <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 font-bold">24 J</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        code: '11.3',
+        shortTitle: 'Circuit Symbols',
+        title: '11.3 Circuit Diagram & Standard Symbols',
+        render: () => {
+          const symbols = [
+            { name: '1. Electric Cell', svg: `<line x1="15" y1="30" x2="48" y2="30" stroke="#1E293B" stroke-width="2.5"/><line x1="48" y1="14" x2="48" y2="46" stroke="#DC2626" stroke-width="3"/><line x1="60" y1="22" x2="60" y2="38" stroke="#1E293B" stroke-width="5"/><line x1="60" y1="30" x2="95" y2="30" stroke="#1E293B" stroke-width="2.5"/><text x="36" y="16" font-size="12" font-weight="700" fill="#DC2626">+</text><text x="66" y="18" font-size="13" font-weight="700" fill="#1E293B">−</text>` },
+            { name: '2. Battery (Cells)', svg: `<line x1="8" y1="30" x2="28" y2="30" stroke="#1E293B" stroke-width="2.5"/><line x1="28" y1="14" x2="28" y2="46" stroke="#DC2626" stroke-width="2.5"/><line x1="38" y1="22" x2="38" y2="38" stroke="#1E293B" stroke-width="4.5"/><line x1="50" y1="14" x2="50" y2="46" stroke="#DC2626" stroke-width="2.5"/><line x1="60" y1="22" x2="60" y2="38" stroke="#1E293B" stroke-width="4.5"/><line x1="72" y1="14" x2="72" y2="46" stroke="#DC2626" stroke-width="2.5"/><line x1="82" y1="22" x2="82" y2="38" stroke="#1E293B" stroke-width="4.5"/><line x1="82" y1="30" x2="102" y2="30" stroke="#1E293B" stroke-width="2.5"/>` },
+            { name: '3. Plug Key (Open)', svg: `<line x1="12" y1="30" x2="42" y2="30" stroke="#1E293B" stroke-width="2.5"/><path d="M44 18 A12 12 0 0 0 44 42" fill="none" stroke="#1E293B" stroke-width="2.5"/><path d="M66 18 A12 12 0 0 1 66 42" fill="none" stroke="#1E293B" stroke-width="2.5"/><line x1="68" y1="30" x2="98" y2="30" stroke="#1E293B" stroke-width="2.5"/>` },
+            { name: '4. Plug Key (Closed)', svg: `<line x1="12" y1="30" x2="42" y2="30" stroke="#1E293B" stroke-width="2.5"/><path d="M44 18 A12 12 0 0 0 44 42" fill="none" stroke="#1E293B" stroke-width="2.5"/><path d="M66 18 A12 12 0 0 1 66 42" fill="none" stroke="#1E293B" stroke-width="2.5"/><circle cx="55" cy="30" r="4.5" fill="#10B981"/><line x1="68" y1="30" x2="98" y2="30" stroke="#1E293B" stroke-width="2.5"/>` },
+            { name: '5. Wire Joint', svg: `<line x1="12" y1="30" x2="98" y2="30" stroke="#1E293B" stroke-width="2.5"/><line x1="55" y1="30" x2="55" y2="54" stroke="#1E293B" stroke-width="2.5"/><circle cx="55" cy="30" r="4.5" fill="#1E293B"/>` },
+            { name: '6. Wires Crossing', svg: `<line x1="12" y1="30" x2="98" y2="30" stroke="#1E293B" stroke-width="2.5"/><line x1="55" y1="8" x2="55" y2="22" stroke="#1E293B" stroke-width="2.5"/><path d="M55 22 A8 8 0 0 1 55 38" fill="none" stroke="#1E293B" stroke-width="2.5"/><line x1="55" y1="38" x2="55" y2="54" stroke="#1E293B" stroke-width="2.5"/>` },
+            { name: '7. Electric Bulb', svg: `<line x1="15" y1="38" x2="42" y2="38" stroke="#1E293B" stroke-width="2.5"/><line x1="68" y1="38" x2="95" y2="38" stroke="#1E293B" stroke-width="2.5"/><path d="M42 38 C38 14, 58 14, 55 28 C52 14, 72 14, 68 38" fill="none" stroke="#D97706" stroke-width="2.8"/>` },
+            { name: '8. Resistor (R)', svg: `<polyline points="10,30 25,30 31,18 41,42 51,18 61,42 71,18 81,42 87,30 100,30" fill="none" stroke="#4F46E5" stroke-width="2.8" stroke-linejoin="round"/>` },
+            { name: '9. Rheostat (Variable R)', svg: `<polyline points="10,34 25,34 31,22 41,46 51,22 61,46 71,22 81,46 87,34 100,34" fill="none" stroke="#4F46E5" stroke-width="2.5" stroke-linejoin="round"/><line x1="35" y1="48" x2="76" y2="12" stroke="#DC2626" stroke-width="2.5"/><polygon points="78,10 68,12 75,20" fill="#DC2626"/>` },
+            { name: '10. Ammeter', svg: `<line x1="10" y1="30" x2="38" y2="30" stroke="#1E293B" stroke-width="2.5"/><line x1="72" y1="30" x2="100" y2="30" stroke="#1E293B" stroke-width="2.5"/><circle cx="55" cy="30" r="17" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/><text x="55" y="36" text-anchor="middle" font-size="16" font-weight="800" fill="#1D4ED8">A</text><text x="27" y="23" font-size="12" font-weight="700" fill="#DC2626">+</text><text x="76" y="23" font-size="13" font-weight="700" fill="#1E293B">−</text>` },
+            { name: '11. Voltmeter', svg: `<line x1="10" y1="30" x2="38" y2="30" stroke="#1E293B" stroke-width="2.5"/><line x1="72" y1="30" x2="100" y2="30" stroke="#1E293B" stroke-width="2.5"/><circle cx="55" cy="30" r="17" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.5"/><text x="55" y="36" text-anchor="middle" font-size="16" font-weight="800" fill="#6D28D9">V</text><text x="27" y="23" font-size="12" font-weight="700" fill="#DC2626">+</text><text x="76" y="23" font-size="13" font-weight="700" fill="#1E293B">−</text>` }
+          ];
+
+          return `
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
+              <div class="bg-gradient-to-r from-cyan-600 to-teal-600 p-6 sm:p-7 text-white">
+                <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">Topic 11.3</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2">Circuit Diagram &amp; Standard Symbols</h2>
+                <p class="text-cyan-100 text-sm sm:text-base mt-1">All 11 essential circuit symbols from NCERT Table 11.1 — easy visual reference!</p>
+              </div>
+
+              <div class="p-6 sm:p-8">
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                  ${symbols.map(s => `
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-cyan-400 hover:shadow-md transition flex flex-col items-center text-center">
+                      <div class="bg-white dark:bg-slate-100 rounded-xl p-1.5 mb-2.5 w-full flex justify-center">
+                        <svg viewBox="0 0 110 60" class="w-28 h-16">${s.svg}</svg>
+                      </div>
+                      <div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">${s.name}</div>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div class="mt-6 p-4 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800/60 text-sm text-cyan-950 dark:text-cyan-200">
+                  <strong>💡 Exam Tip:</strong> Always remember to put the <strong>dot (•)</strong> inside a closed plug key and mark <strong>+ and −</strong> terminals on the battery, ammeter, and voltmeter in circuit diagrams!
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 3,
+        code: '11.4',
+        shortTitle: "Ohm's Law",
+        title: "11.4 Ohm's Law & Resistance",
+        render: () => `
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
+            <div class="bg-gradient-to-r from-emerald-600 to-green-600 p-6 sm:p-7 text-white">
+              <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">Topic 11.4</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2">Ohm's Law &amp; Resistance</h2>
+              <p class="text-emerald-100 text-sm sm:text-base mt-1">The golden relationship between Voltage (V), Current (I), and Resistance (R).</p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+              <div class="grid md:grid-cols-3 gap-5 items-center">
+                <div class="md:col-span-2 p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/60 space-y-2">
+                  <h3 class="font-bold text-emerald-950 dark:text-emerald-300 text-lg">📜 Ohm's Law Statement</h3>
+                  <p class="text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                    At constant temperature, the potential difference (<strong>V</strong>) across a metallic conductor is <strong>directly proportional</strong> to the current (<strong>I</strong>) flowing through it.
+                  </p>
+                  <div class="pt-2 flex flex-wrap gap-2 text-sm font-bold">
+                    <span class="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300">V = I × R</span>
+                    <span class="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300">I = V / R</span>
+                    <span class="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300">R = V / I</span>
+                  </div>
+                </div>
+
+                <!-- V-I-R Magic Triangle -->
+                <div class="p-4 rounded-2xl bg-indigo-950 text-white text-center flex flex-col items-center">
+                  <div class="text-xs font-bold text-amber-300 uppercase mb-2">Magic Formula Triangle</div>
+                  <svg viewBox="0 0 160 130" class="w-36 h-28">
+                    <polygon points="80,8 150,122 10,122" fill="#312E81" stroke="#FACC15" stroke-width="3" />
+                    <line x1="45" y1="66" x2="115" y2="66" stroke="#FACC15" stroke-width="2.5" />
+                    <line x1="80" y1="66" x2="80" y2="122" stroke="#FACC15" stroke-width="2.5" />
+                    <text x="80" y="52" text-anchor="middle" font-size="24" font-weight="800" fill="#FDE047">V</text>
+                    <text x="52" y="106" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">I</text>
+                    <text x="108" y="106" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">R</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Interactive Ohm's Law Lab & V-I Graph -->
+              <div class="p-4 sm:p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h3 class="font-bold text-slate-900 dark:text-white text-base sm:text-lg mb-1">🎛️ Interactive Ohm's Law Simulator &amp; V-I Graph</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4">Move the sliders to change Voltage (V) and Resistance (R) and observe Current (I) and the straight-line V-I graph!</p>
+
+                <div class="grid md:grid-cols-2 gap-4 sm:gap-6 items-center">
+                  <div class="space-y-4 bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                    <div>
+                      <div class="flex justify-between text-sm font-bold mb-1">
+                        <span class="text-indigo-900 dark:text-indigo-300">Voltage (V)</span>
+                        <span id="ohm-v-val" class="text-indigo-600 dark:text-indigo-400">6 V</span>
+                      </div>
+                      <input id="ohm-v-slider" type="range" min="2" max="12" step="1" value="6" oninput="updateOhmSim()" class="w-full cursor-pointer" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-sm font-bold mb-1">
+                        <span class="text-emerald-900 dark:text-emerald-300">Resistance (R)</span>
+                        <span id="ohm-r-val" class="text-emerald-600 dark:text-emerald-400">3 Ω</span>
+                      </div>
+                      <input id="ohm-r-slider" type="range" min="1" max="10" step="1" value="3" oninput="updateOhmSim()" class="w-full cursor-pointer" />
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-950/50 dark:to-teal-950/50 border border-emerald-200 dark:border-emerald-800 text-center">
+                      <div class="text-xs uppercase font-bold text-emerald-700 dark:text-emerald-300">Calculated Current (I = V / R)</div>
+                      <div id="ohm-i-val" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-900 dark:text-emerald-200 mt-1">2.00 A</div>
+                    </div>
+                  </div>
+
+                  <div class="bg-white dark:bg-slate-100 p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-600 flex flex-col items-center">
+                    <svg id="ohm-graph" viewBox="0 0 260 190" class="w-full max-w-xs h-auto">
+                      <line x1="40" y1="155" x2="240" y2="155" stroke="#334155" stroke-width="2.5" />
+                      <line x1="40" y1="155" x2="40" y2="15" stroke="#334155" stroke-width="2.5" />
+                      <line x1="40" y1="85" x2="235" y2="85" stroke="#CBD5E1" stroke-dasharray="4" />
+                      <line x1="140" y1="155" x2="140" y2="20" stroke="#CBD5E1" stroke-dasharray="4" />
+                      <line id="ohm-line" x1="40" y1="155" x2="180" y2="40" stroke="#059669" stroke-width="3.5" stroke-linecap="round" />
+                      <circle id="ohm-dot" cx="120" cy="89" r="6" fill="#F59E0B" stroke="#78350F" stroke-width="2" />
+                      <text x="140" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Current I (A) →</text>
+                      <text x="16" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#334155" transform="rotate(-90 16 88)">Voltage V (V) →</text>
+                      <text x="32" y="168" font-size="11" fill="#475569">0</text>
+                    </svg>
+                    <p class="text-xs text-slate-600 mt-1 text-center">V-I graph is always a <strong>straight line passing through the origin</strong>.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- V-I Graph vs I-V Graph & Slope Comparison (Diagrammatic Representation) -->
+              <div class="p-4 sm:p-6 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/35 border border-indigo-200 dark:border-indigo-800/60 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded-md bg-indigo-600 text-white text-xs font-bold uppercase tracking-wider">Important Exam Concept</span>
+                    <h3 class="font-bold text-indigo-950 dark:text-indigo-200 text-base sm:text-lg mt-1.5">📐 Slope of V–I Graph vs. Slope of I–V Graph</h3>
+                    <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-0.5">
+                      Always check which quantity is on the <strong>Y-axis</strong> and which is on the <strong>X-axis</strong>!
+                    </p>
+                  </div>
+
+                  <!-- Interactive Wire Comparison Toggle -->
+                  <div class="flex items-center gap-1.5 bg-white dark:bg-slate-900 p-1.5 rounded-xl border border-indigo-200 dark:border-slate-700 self-start sm:self-center shrink-0">
+                    <button id="slope-wire-high" onclick="setGraphSlopeMode('high')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm transition cursor-pointer">
+                      High R (10 Ω)
+                    </button>
+                    <button id="slope-wire-low" onclick="setGraphSlopeMode('low')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                      Low R (2 Ω)
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4 sm:gap-5">
+                  <!-- Card 1: V-I Graph (V on Y, I on X) -->
+                  <div class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-blue-200 dark:border-blue-800/70 p-4 flex flex-col justify-between shadow-sm">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 text-xs font-extrabold">1. V–I Graph (V vs I)</span>
+                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400">V on Y, I on X</span>
+                      </div>
+
+                      <!-- SVG Diagram for V-I Graph -->
+                      <div class="bg-slate-50 dark:bg-slate-100 rounded-xl p-2.5 border border-slate-200 flex justify-center my-2">
+                        <svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-auto">
+                          <!-- Axes -->
+                          <line x1="42" y1="152" x2="238" y2="152" stroke="#1E293B" stroke-width="2.5" />
+                          <line x1="42" y1="152" x2="42" y2="16" stroke="#1E293B" stroke-width="2.5" />
+                          <polygon points="238,152 230,148 230,156" fill="#1E293B" />
+                          <polygon points="42,16 38,24 46,24" fill="#1E293B" />
+
+                          <!-- Slope Triangle (ΔV / ΔI) -->
+                          <line id="vi-tri-h" x1="88" y1="118" x2="155" y2="118" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4" />
+                          <line id="vi-tri-v" x1="155" y1="118" x2="155" y2="38" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4" />
+                          <text id="vi-label-dv" x="162" y="82" font-size="11" font-weight="800" fill="#B45309">ΔV</text>
+                          <text id="vi-label-di" x="121" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">ΔI</text>
+
+                          <!-- Plotted Line -->
+                          <line id="vi-slope-line" x1="42" y1="152" x2="178" y2="22" stroke="#2563EB" stroke-width="3.5" stroke-linecap="round" />
+
+                          <!-- Axis Labels -->
+                          <text x="140" y="178" text-anchor="middle" font-size="12" font-weight="800" fill="#1E293B">Current (I) →</text>
+                          <text x="16" y="86" text-anchor="middle" font-size="12" font-weight="800" fill="#2563EB" transform="rotate(-90 16 86)">Voltage (V) →</text>
+                          <text x="32" y="165" font-size="11" font-weight="700" fill="#475569">O</text>
+                        </svg>
+                      </div>
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 text-center space-y-1">
+                      <div class="font-display text-base sm:text-lg font-extrabold text-blue-900 dark:text-blue-200">
+                        Slope = ΔV / ΔI = R (Resistance)
+                      </div>
+                      <p id="vi-slope-caption" class="text-xs text-slate-700 dark:text-slate-300">
+                        <strong>Steeper line</strong> = <strong>Higher Resistance (R)</strong>
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Card 2: I-V Graph (I on Y, V on X) -->
+                  <div class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-emerald-200 dark:border-emerald-800/70 p-4 flex flex-col justify-between shadow-sm">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold">2. I–V Graph (I vs V)</span>
+                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400">I on Y, V on X</span>
+                      </div>
+
+                      <!-- SVG Diagram for I-V Graph -->
+                      <div class="bg-slate-50 dark:bg-slate-100 rounded-xl p-2.5 border border-slate-200 flex justify-center my-2">
+                        <svg viewBox="0 0 260 190" class="w-full max-w-[260px] h-auto">
+                          <!-- Axes -->
+                          <line x1="42" y1="152" x2="238" y2="152" stroke="#1E293B" stroke-width="2.5" />
+                          <line x1="42" y1="152" x2="42" y2="16" stroke="#1E293B" stroke-width="2.5" />
+                          <polygon points="238,152 230,148 230,156" fill="#1E293B" />
+                          <polygon points="42,16 38,24 46,24" fill="#1E293B" />
+
+                          <!-- Slope Triangle (ΔI / ΔV) -->
+                          <line id="iv-tri-h" x1="95" y1="134" x2="188" y2="134" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4" />
+                          <line id="iv-tri-v" x1="188" y1="134" x2="188" y2="103" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4" />
+                          <text id="iv-label-di" x="195" y="122" font-size="11" font-weight="800" fill="#B45309">ΔI</text>
+                          <text id="iv-label-dv" x="141" y="147" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">ΔV</text>
+
+                          <!-- Plotted Line -->
+                          <line id="iv-slope-line" x1="42" y1="152" x2="218" y2="93" stroke="#059669" stroke-width="3.5" stroke-linecap="round" />
+
+                          <!-- Axis Labels -->
+                          <text x="140" y="178" text-anchor="middle" font-size="12" font-weight="800" fill="#1E293B">Voltage (V) →</text>
+                          <text x="16" y="86" text-anchor="middle" font-size="12" font-weight="800" fill="#059669" transform="rotate(-90 16 86)">Current (I) →</text>
+                          <text x="32" y="165" font-size="11" font-weight="700" fill="#475569">O</text>
+                        </svg>
+                      </div>
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center space-y-1">
+                      <div class="font-display text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-200">
+                        Slope = ΔI / ΔV = 1 / R (Inverse of R)
+                      </div>
+                      <p id="iv-slope-caption" class="text-xs text-slate-700 dark:text-slate-300">
+                        <strong>Less steep line</strong> = <strong>Higher Resistance (R)</strong>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4 text-sm">
+                <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/60">
+                  <strong class="text-amber-950 dark:text-amber-300">🔥 Why Alloys (Nichrome) in Toasters/Irons?</strong>
+                  <p class="text-slate-700 dark:text-slate-300 mt-1">1. Alloys have <strong>higher resistivity</strong> than pure metals.<br/>2. They <strong>do not oxidise (burn)</strong> easily at high temperatures.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/35 border border-blue-200 dark:border-blue-800/60">
+                  <strong class="text-blue-950 dark:text-blue-300">⚡ Why Copper &amp; Aluminium for Wires?</strong>
+                  <p class="text-slate-700 dark:text-slate-300 mt-1">They have <strong>very low resistivity</strong>, so they are excellent conductors and waste very little energy as heat.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 5,
+        code: '11.6',
+        shortTitle: 'Series & Parallel',
+        title: '11.6 System of Resistors (Series & Parallel)',
+        render: () => `
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
+            <div class="bg-gradient-to-r from-indigo-600 to-blue-600 p-6 sm:p-7 text-white">
+              <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">Topic 11.6</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2">Resistors in Series &amp; Parallel</h2>
+              <p class="text-indigo-100 text-sm sm:text-base mt-1">Compare both combinations side-by-side and test them interactively!</p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+              <div class="grid md:grid-cols-2 gap-5">
+                <!-- Series Card -->
+                <div class="p-5 rounded-2xl bg-blue-50 dark:bg-blue-950/35 border border-blue-200 dark:border-blue-800/60 flex flex-col justify-between">
+                  <div>
+                    <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">SERIES COMBINATION</span>
+                    <svg viewBox="0 0 300 75" class="w-full h-20 my-3 bg-white dark:bg-slate-100 rounded-xl border border-blue-100 p-2">
+                      <line x1="10" y1="38" x2="45" y2="38" stroke="#334155" stroke-width="2.5"/>
+                      <polyline points="45,38 52,26 60,50 68,26 76,50 84,26 92,38" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+                      <line x1="92" y1="38" x2="115" y2="38" stroke="#334155" stroke-width="2.5"/>
+                      <polyline points="115,38 122,26 130,50 138,26 146,50 154,26 162,38" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+                      <line x1="162" y1="38" x2="185" y2="38" stroke="#334155" stroke-width="2.5"/>
+                      <polyline points="185,38 192,26 200,50 208,26 216,50 224,26 232,38" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+                      <line x1="232" y1="38" x2="290" y2="38" stroke="#334155" stroke-width="2.5"/>
+                      <text x="68" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#1E40AF">R₁</text>
+                      <text x="138" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#1E40AF">R₂</text>
+                      <text x="208" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#1E40AF">R₃</text>
+                    </svg>
+                    <ul class="text-sm text-slate-700 dark:text-slate-300 space-y-1.5">
+                      <li>✅ <strong>Current (I)</strong> is the <strong>SAME</strong> in all resistors.</li>
+                      <li>✅ <strong>Voltage (V)</strong> divides: V = V₁ + V₂ + V₃</li>
+                      <li>✅ Gives <strong>MAXIMUM</strong> total resistance.</li>
+                    </ul>
+                  </div>
+                  <div class="mt-4 p-3 rounded-xl bg-blue-700 text-white text-center font-display font-bold text-lg">
+                    Rₛ = R₁ + R₂ + R₃
+                  </div>
+                </div>
+
+                <!-- Parallel Card -->
+                <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/60 flex flex-col justify-between">
+                  <div>
+                    <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">PARALLEL COMBINATION</span>
+                    <svg viewBox="0 0 300 95" class="w-full h-24 my-3 bg-white dark:bg-slate-100 rounded-xl border border-emerald-100 p-2">
+                      <line x1="15" y1="48" x2="65" y2="48" stroke="#334155" stroke-width="2.5"/>
+                      <line x1="235" y1="48" x2="285" y2="48" stroke="#334155" stroke-width="2.5"/>
+                      <polyline points="65,48 90,20 115,20" fill="none" stroke="#334155" stroke-width="2"/>
+                      <polyline points="115,20 122,12 130,28 138,12 146,28 154,12 162,20" fill="none" stroke="#059669" stroke-width="2.5"/>
+                      <polyline points="162,20 210,20 235,48" fill="none" stroke="#334155" stroke-width="2"/>
+                      <line x1="65" y1="48" x2="115" y2="48" stroke="#334155" stroke-width="2"/>
+                      <polyline points="115,48 122,40 130,56 138,40 146,56 154,40 162,48" fill="none" stroke="#059669" stroke-width="2.5"/>
+                      <line x1="162" y1="48" x2="235" y2="48" stroke="#334155" stroke-width="2"/>
+                      <polyline points="65,48 90,76 115,76" fill="none" stroke="#334155" stroke-width="2"/>
+                      <polyline points="115,76 122,68 130,84 138,68 146,84 154,68 162,76" fill="none" stroke="#059669" stroke-width="2.5"/>
+                      <polyline points="162,76 210,76 235,48" fill="none" stroke="#334155" stroke-width="2"/>
+                      <text x="180" y="16" font-size="11" font-weight="700" fill="#065F46">R₁</text>
+                      <text x="180" y="44" font-size="11" font-weight="700" fill="#065F46">R₂</text>
+                      <text x="180" y="72" font-size="11" font-weight="700" fill="#065F46">R₃</text>
+                    </svg>
+                    <ul class="text-sm text-slate-700 dark:text-slate-300 space-y-1.5">
+                      <li>✅ <strong>Voltage (V)</strong> is the <strong>SAME</strong> across all resistors.</li>
+                      <li>✅ <strong>Current (I)</strong> divides: I = I₁ + I₂ + I₃</li>
+                      <li>✅ Gives <strong>MINIMUM</strong> total resistance.</li>
+                    </ul>
+                  </div>
+                  <div class="mt-4 p-3 rounded-xl bg-emerald-700 text-white text-center font-display font-bold text-lg">
+                    1/Rₚ = 1/R₁ + 1/R₂ + 1/R₃
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive 2-Resistor Series vs Parallel Calculator -->
+              <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h3 class="font-bold text-slate-900 dark:text-white text-lg mb-1">🧮 Interactive Series vs Parallel Calculator</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4">Change R₁ and R₂ to instantly compare their Series and Parallel equivalent resistance!</p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                  <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <div class="flex justify-between text-sm font-bold mb-1"><span>Resistor R₁</span><span id="sp-r1-val" class="text-indigo-600 dark:text-indigo-400">6 Ω</span></div>
+                    <input id="sp-r1-slider" type="range" min="2" max="20" step="2" value="6" oninput="updateSPSim()" class="w-full cursor-pointer" />
+                  </div>
+                  <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <div class="flex justify-between text-sm font-bold mb-1"><span>Resistor R₂</span><span id="sp-r2-val" class="text-indigo-600 dark:text-indigo-400">3 Ω</span></div>
+                    <input id="sp-r2-slider" type="range" min="1" max="20" step="1" value="3" oninput="updateSPSim()" class="w-full cursor-pointer" />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div class="p-4 rounded-xl bg-blue-600 text-white text-center">
+                    <div class="text-xs uppercase font-semibold text-blue-100">In Series (R₁ + R₂)</div>
+                    <div id="sp-rs-out" class="font-display text-2xl font-extrabold mt-1">9.00 Ω</div>
+                  </div>
+                  <div class="p-4 rounded-xl bg-emerald-600 text-white text-center">
+                    <div class="text-xs uppercase font-semibold text-emerald-100">In Parallel (R₁×R₂)/(R₁+R₂)</div>
+                    <div id="sp-rp-out" class="font-display text-2xl font-extrabold mt-1">2.00 Ω</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/60 text-sm">
+                <strong class="text-amber-950 dark:text-amber-300 text-base">🏠 Why are household appliances connected in PARALLEL (not series)?</strong>
+                <ul class="mt-2 space-y-1 text-slate-700 dark:text-slate-300 list-disc list-inside">
+                  <li>If one appliance fails/switches off, <strong>others keep working</strong>.</li>
+                  <li>Each appliance gets the <strong>same full voltage (220 V)</strong> and draws the current it needs.</li>
+                  <li>Total resistance of the circuit decreases.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 6,
+        code: '11.7',
+        shortTitle: 'Heating Effect',
+        title: '11.7 Heating Effect of Electric Current',
+        render: () => `
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
+            <div class="bg-gradient-to-r from-rose-600 to-orange-600 p-6 sm:p-7 text-white">
+              <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">Topic 11.7</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2">Heating Effect of Electric Current</h2>
+              <p class="text-rose-100 text-sm sm:text-base mt-1">Joule's Law of Heating and its everyday applications in bulbs, irons &amp; fuses.</p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+              <div class="p-6 rounded-2xl bg-gradient-to-r from-rose-900 to-orange-900 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                  <div class="text-xs uppercase tracking-widest text-amber-300 font-bold mb-1">Joule's Law of Heating</div>
+                  <div class="font-display text-3xl sm:text-4xl font-extrabold">
+                    H = I² R t <span class="text-amber-300 text-xl mx-2">or</span> H = V I t
+                  </div>
+                  <div class="text-xs sm:text-sm text-rose-200 mt-2">
+                    Heat produced (<strong>H</strong> in Joules) is directly proportional to: (i) <strong>I²</strong>, (ii) <strong>R</strong>, and (iii) <strong>t</strong>.
+                  </div>
+                </div>
+                <div class="text-4xl sm:text-5xl">🔥</div>
+              </div>
+
+              <div class="grid md:grid-cols-3 gap-4">
+                <div class="p-5 rounded-2xl bg-orange-50 dark:bg-orange-950/35 border border-orange-200 dark:border-orange-800/60">
+                  <div class="text-3xl mb-2">👔</div>
+                  <h3 class="font-bold text-orange-950 dark:text-orange-300 mb-1">1. Heating Devices</h3>
+                  <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">Electric iron, toaster, kettle, heater use high-resistance alloys (Nichrome) to convert electricity into heat.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/60">
+                  <div class="text-3xl mb-2">💡</div>
+                  <h3 class="font-bold text-amber-950 dark:text-amber-300 mb-1">2. Electric Bulb</h3>
+                  <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">Uses <strong>Tungsten</strong> filament (very high melting point: <strong>3380°C</strong>). Filled with inactive <strong>Nitrogen &amp; Argon</strong> gas to prolong life.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-rose-50 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/60">
+                  <div class="text-3xl mb-2">🛡️</div>
+                  <h3 class="font-bold text-rose-950 dark:text-rose-300 mb-1">3. Electric Fuse</h3>
+                  <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">Safety device placed in <strong>SERIES</strong>. Melts and breaks the circuit if excess current flows, protecting appliances.</p>
+                </div>
+              </div>
+
+              <div class="p-5 sm:p-6 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1">Step-by-Step Solved Example (NCERT Intext Q3)</div>
+                <p class="font-semibold text-slate-900 dark:text-white mb-3">
+                  Q: An electric iron of resistance 20 Ω takes a current of 5 A. Calculate the heat developed in 30 s.
+                </p>
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-amber-200 dark:border-slate-700 space-y-1.5 text-sm text-slate-800 dark:text-slate-200">
+                  <div><strong>Step 1 (Given):</strong> R = 20 Ω, I = 5 A, t = 30 s</div>
+                  <div><strong>Step 2 (Formula):</strong> H = I² × R × t</div>
+                  <div><strong>Step 3 (Calculate):</strong> H = (5)² × 20 × 30 = 25 × 600 = <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 font-bold">15,000 J (or 15 kJ)</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 7,
+        code: '11.8',
+        shortTitle: 'Power & Energy',
+        title: '11.8 Electric Power & Commercial Energy',
+        render: () => `
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
+            <div class="bg-gradient-to-r from-fuchsia-600 to-indigo-600 p-6 sm:p-7 text-white">
+              <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">Topic 11.8</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2">Electric Power &amp; Commercial Energy</h2>
+              <p class="text-fuchsia-100 text-sm sm:text-base mt-1">Understanding Watt, Kilowatt-hour (kWh), and how electricity bills are calculated!</p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+              <div class="p-6 rounded-2xl bg-gradient-to-r from-indigo-950 to-fuchsia-950 text-white">
+                <div class="text-xs uppercase tracking-widest text-amber-300 font-bold mb-2">3 Formulas for Electric Power (P)</div>
+                <div class="grid sm:grid-cols-3 gap-3 text-center">
+                  <div class="p-4 rounded-xl bg-white/10 border border-white/20">
+                    <div class="font-display text-2xl font-extrabold text-amber-300">P = V × I</div>
+                    <div class="text-xs text-indigo-200 mt-1">Use when V &amp; I are given</div>
+                  </div>
+                  <div class="p-4 rounded-xl bg-white/10 border border-white/20">
+                    <div class="font-display text-2xl font-extrabold text-cyan-300">P = I² × R</div>
+                    <div class="text-xs text-indigo-200 mt-1">Use when I &amp; R are given</div>
+                  </div>
+                  <div class="p-4 rounded-xl bg-white/10 border border-white/20">
+                    <div class="font-display text-2xl font-extrabold text-emerald-300">P = V² / R</div>
+                    <div class="text-xs text-indigo-200 mt-1">Use when V &amp; R are given</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid md:grid-cols-2 gap-4">
+                <div class="p-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60">
+                  <h3 class="font-bold text-indigo-950 dark:text-indigo-300 text-lg mb-1">⚡ SI Unit of Power: Watt (W)</h3>
+                  <p class="text-sm text-slate-700 dark:text-slate-300">
+                    <strong>1 Watt</strong> = 1 Volt × 1 Ampere (1 V A).<br/>
+                    <strong>1 Kilowatt (1 kW)</strong> = 1000 W.
+                  </p>
+                </div>
+                <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/60">
+                  <h3 class="font-bold text-emerald-950 dark:text-emerald-300 text-lg mb-1">🧾 Commercial Unit of Energy: kWh</h3>
+                  <p class="text-sm text-slate-700 dark:text-slate-300">
+                    1 kWh is called <strong>1 Unit</strong> on our electricity bill.<br/>
+                    <strong>1 kWh = 3.6 × 10⁶ Joules (J)</strong>
+                  </p>
+                </div>
+              </div>
+
+              <div class="p-5 sm:p-6 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1">Step-by-Step Electricity Bill Example (NCERT Ex. 11.13)</div>
+                <p class="font-semibold text-slate-900 dark:text-white mb-3">
+                  Q: An electric refrigerator rated 400 W operates 8 hours/day. What is the cost of energy to operate it for 30 days at ₹3.00 per kWh?
+                </p>
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-amber-200 dark:border-slate-700 space-y-1.5 text-sm text-slate-800 dark:text-slate-200">
+                  <div><strong>Step 1 (Total Energy in Wh):</strong> E = P × t = 400 W × 8 h/day × 30 days = <strong>96,000 Wh</strong></div>
+                  <div><strong>Step 2 (Convert to kWh):</strong> 96,000 ÷ 1000 = <strong>96 kWh (96 Units)</strong></div>
+                  <div><strong>Step 3 (Total Cost):</strong> 96 kWh × ₹3.00 = <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 font-bold">₹288.00</span></div>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
+                <div>
+                  <h3 class="font-display font-bold text-xl">🎉 Ready for the 10-Mark Class Test!</h3>
+                  <p class="text-emerald-50 text-sm mt-0.5">Ensure all 8 topics are visited to launch the classroom test on screen.</p>
+                </div>
+                <button onclick="openTestSection()" class="px-6 py-3 rounded-xl bg-white text-emerald-800 font-bold text-sm shadow hover:scale-105 transition cursor-pointer shrink-0">
+                  Launch 10-Mark Test →
+                </button>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    /* =======================================================================
+       5. APP STATE & TOPIC NAVIGATION LOGIC
+       ======================================================================= */
+    let currentTopicIndex = 0;
+    const visitedTopics = new Set([0]);
+    let circuit1Closed = true;
+
+    function enterModule() {
+      document.getElementById('landing-page').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      renderNavigation();
+      renderTopic(0);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('landing-page').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function isTestUnlocked() {
+      return visitedTopics.size === topics.length;
+    }
+
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktop-topic-nav');
+      const mobileStrip = document.getElementById('mobile-topic-strip');
+
+      desktopNav.innerHTML = topics.map((t, idx) => {
+        const isActive = idx === currentTopicIndex && !document.getElementById('revision-view').classList.contains('hidden');
+        const isVisited = visitedTopics.has(idx);
+        return `
+          <button onclick="selectTopic(${idx})" class="w-full px-3 py-2.5 rounded-xl text-left flex items-center justify-between gap-2 text-sm transition cursor-pointer ${
+            isActive
+              ? 'bg-indigo-600 text-white font-bold shadow-sm'
+              : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium'
+          }">
+            <span class="truncate"><span class="opacity-75 mr-1">${t.code}</span> ${t.shortTitle}</span>
+            <span class="text-xs shrink-0">${isVisited ? (isActive ? '●' : '✅') : '○'}</span>
+          </button>
+        `;
+      }).join('');
+
+      mobileStrip.innerHTML = topics.map((t, idx) => {
+        const isActive = idx === currentTopicIndex && !document.getElementById('revision-view').classList.contains('hidden');
+        const isVisited = visitedTopics.has(idx);
+        return `
+          <button onclick="selectTopic(${idx})" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
+            isActive
+              ? 'bg-indigo-600 text-white shadow-sm'
+              : isVisited
+                ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
+                : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+          }">
+            ${t.code} ${t.shortTitle} ${isVisited && !isActive ? '✓' : ''}
+          </button>
+        `;
+      }).join('');
+
+      const count = visitedTopics.size;
+      const pct = (count / topics.length) * 100;
+      document.getElementById('progress-text').textContent = `${count} / ${topics.length}`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+
+      const unlocked = isTestUnlocked();
+      const headerBtn = document.getElementById('header-test-btn');
+      const sidebarBtn = document.getElementById('sidebar-test-btn');
+
+      if (unlocked) {
+        headerBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer bg-gradient-to-r from-amber-400 to-orange-500 text-indigo-950 shadow hover:scale-105';
+        document.getElementById('header-test-icon').textContent = '🖥️';
+
+        sidebarBtn.className = 'w-full p-3.5 rounded-xl text-left flex items-center justify-between gap-2 transition cursor-pointer bg-gradient-to-r from-amber-400 to-orange-400 text-indigo-950 shadow-md hover:brightness-105';
+        document.getElementById('sidebar-test-icon').textContent = '🖥️';
+        document.getElementById('sidebar-test-sub').textContent = 'Unlocked! Click to start';
+        document.getElementById('sidebar-test-sub').className = 'text-xs mt-0.5 text-indigo-900 font-semibold';
+      }
+    }
+
+    function selectTopic(idx) {
+      document.getElementById('test-view').classList.add('hidden');
+      document.getElementById('revision-view').classList.remove('hidden');
+      renderTopic(idx);
+    }
+
+    function renderTopic(idx) {
+      currentTopicIndex = idx;
+      visitedTopics.add(idx);
+
+      const container = document.getElementById('topic-content');
+      container.innerHTML = topics[idx].render();
+
+      document.getElementById('prev-topic-btn').disabled = idx === 0;
+      document.getElementById('topic-counter-label').textContent = `Topic ${idx + 1} of ${topics.length}`;
+
+      const nextLabel = document.getElementById('next-topic-label');
+      if (idx === topics.length - 1) {
+        nextLabel.textContent = isTestUnlocked() ? 'Start 10-Mark Class Test' : 'Complete All Topics for Test';
+      } else {
+        nextLabel.textContent = 'Next Topic';
+      }
+
+      if (idx === 0) circuit1Closed = true;
+      if (idx === 3) updateOhmSim();
+      if (idx === 4) updateWireSim();
+      if (idx === 5) updateSPSim();
+
+      renderNavigation();
+
+      if (visitedTopics.size === topics.length && idx === topics.length - 1) {
+        showToast('All 8 topics revised! The 10-Mark Quick Class Test is now unlocked!', '🎉');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeTopic(delta) {
+      if (delta === 1 && currentTopicIndex === topics.length - 1) {
+        openTestSection();
+        return;
+      }
+      const nextIdx = currentTopicIndex + delta;
+      if (nextIdx >= 0 && nextIdx < topics.length) {
+        renderTopic(nextIdx);
+      }
+    }
+
+    /* =======================================================================
+       6. INTERACTIVE MINI-SIMULATORS INSIDE TOPICS
+       ======================================================================= */
+    function toggleCircuit1() {
+      circuit1Closed = !circuit1Closed;
+      const btn = document.getElementById('t1-switch-btn');
+      const flow = document.getElementById('t1-current-flow');
+      const glow = document.getElementById('t1-bulb-glow');
+      const bulb = document.getElementById('t1-bulb-circle');
+      const keyDot = document.getElementById('t1-key-dot');
+
+      if (circuit1Closed) {
+        btn.textContent = 'Switch: ON (Closed)';
+        btn.className = 'px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-sm shadow hover:bg-emerald-700 transition cursor-pointer';
+        flow.style.opacity = '1';
+        glow.style.opacity = '0.85';
+        bulb.setAttribute('fill', '#FDE047');
+        keyDot.style.opacity = '1';
+      } else {
+        btn.textContent = 'Switch: OFF (Open)';
+        btn.className = 'px-4 py-2 rounded-xl bg-rose-600 text-white font-bold text-sm shadow hover:bg-rose-700 transition cursor-pointer';
+        flow.style.opacity = '0';
+        glow.style.opacity = '0';
+        bulb.setAttribute('fill', '#E2E8F0');
+        keyDot.style.opacity = '0';
+      }
+    }
+
+    function updateOhmSim() {
+      const vEl = document.getElementById('ohm-v-slider');
+      const rEl = document.getElementById('ohm-r-slider');
+      if (!vEl || !rEl) return;
+
+      const V = parseFloat(vEl.value);
+      const R = parseFloat(rEl.value);
+      const I = V / R;
+
+      document.getElementById('ohm-v-val').textContent = `${V} V`;
+      document.getElementById('ohm-r-val').textContent = `${R} Ω`;
+      document.getElementById('ohm-i-val').textContent = `${I.toFixed(2)} A`;
+
+      const xDot = Math.min(230, 40 + (I / 12) * 190);
+      const yDot = Math.max(25, 155 - (V / 12) * 130);
+
+      const dx = xDot - 40;
+      const dy = 155 - yDot;
+      const scale = Math.min(190 / (dx || 1), 130 / (dy || 1));
+      const xEnd = 40 + dx * scale;
+      const yEnd = 155 - dy * scale;
+
+      document.getElementById('ohm-line').setAttribute('x2', xEnd.toFixed(1));
+      document.getElementById('ohm-line').setAttribute('y2', yEnd.toFixed(1));
+      document.getElementById('ohm-dot').setAttribute('cx', xDot.toFixed(1));
+      document.getElementById('ohm-dot').setAttribute('cy', yDot.toFixed(1));
+    }
+
+    function setGraphSlopeMode(mode) {
+      const highBtn = document.getElementById('slope-wire-high');
+      const lowBtn = document.getElementById('slope-wire-low');
+      const viLine = document.getElementById('vi-slope-line');
+      const viTriH = document.getElementById('vi-tri-h');
+      const viTriV = document.getElementById('vi-tri-v');
+      const viDv = document.getElementById('vi-label-dv');
+      const viDi = document.getElementById('vi-label-di');
+      const viCap = document.getElementById('vi-slope-caption');
+
+      const ivLine = document.getElementById('iv-slope-line');
+      const ivTriH = document.getElementById('iv-tri-h');
+      const ivTriV = document.getElementById('iv-tri-v');
+      const ivDi = document.getElementById('iv-label-di');
+      const ivDv = document.getElementById('iv-label-dv');
+      const ivCap = document.getElementById('iv-slope-caption');
+
+      if (!viLine || !ivLine) return;
+
+      if (mode === 'high') {
+        highBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm transition cursor-pointer';
+        lowBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer';
+
+        // High R => Steep V-I graph (large ΔV for small ΔI)
+        viLine.setAttribute('x2', '178');
+        viLine.setAttribute('y2', '22');
+        viTriH.setAttribute('x1', '88'); viTriH.setAttribute('y1', '118'); viTriH.setAttribute('x2', '155'); viTriH.setAttribute('y2', '118');
+        viTriV.setAttribute('x1', '155'); viTriV.setAttribute('y1', '118'); viTriV.setAttribute('x2', '155'); viTriV.setAttribute('y2', '38');
+        viDv.setAttribute('x', '162'); viDv.setAttribute('y', '82');
+        viDi.setAttribute('x', '121'); viDi.setAttribute('y', '132');
+        viCap.innerHTML = '<strong>Steeper V–I line</strong> ⇒ <strong>Higher Resistance (R = 10 Ω)</strong>';
+
+        // High R => Gentle / less steep I-V graph (small ΔI for large ΔV, since Slope = 1/R)
+        ivLine.setAttribute('x2', '218');
+        ivLine.setAttribute('y2', '93');
+        ivTriH.setAttribute('x1', '95'); ivTriH.setAttribute('y1', '134'); ivTriH.setAttribute('x2', '188'); ivTriH.setAttribute('y2', '134');
+        ivTriV.setAttribute('x1', '188'); ivTriV.setAttribute('y1', '134'); ivTriV.setAttribute('x2', '188'); ivTriV.setAttribute('y2', '103');
+        ivDi.setAttribute('x', '195'); ivDi.setAttribute('y', '122');
+        ivDv.setAttribute('x', '141'); ivDv.setAttribute('y', '147');
+        ivCap.innerHTML = '<strong>Gentle I–V line</strong> ⇒ <strong>Higher Resistance (Slope = 1/10)</strong>';
+      } else {
+        lowBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm transition cursor-pointer';
+        highBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer';
+
+        // Low R => Gentle V-I graph (small ΔV for large ΔI)
+        viLine.setAttribute('x2', '218');
+        viLine.setAttribute('y2', '93');
+        viTriH.setAttribute('x1', '95'); viTriH.setAttribute('y1', '134'); viTriH.setAttribute('x2', '188'); viTriH.setAttribute('y2', '134');
+        viTriV.setAttribute('x1', '188'); viTriV.setAttribute('y1', '134'); viTriV.setAttribute('x2', '188'); viTriV.setAttribute('y2', '103');
+        viDv.setAttribute('x', '195'); viDv.setAttribute('y', '122');
+        viDi.setAttribute('x', '141'); viDi.setAttribute('y', '147');
+        viCap.innerHTML = '<strong>Gentle V–I line</strong> ⇒ <strong>Lower Resistance (R = 2 Ω)</strong>';
+
+        // Low R => Steep I-V graph (large ΔI for small ΔV, since Slope = 1/R)
+        ivLine.setAttribute('x2', '178');
+        ivLine.setAttribute('y2', '22');
+        ivTriH.setAttribute('x1', '88'); ivTriH.setAttribute('y1', '118'); ivTriH.setAttribute('x2', '155'); ivTriH.setAttribute('y2', '118');
+        ivTriV.setAttribute('x1', '155'); ivTriV.setAttribute('y1', '118'); ivTriV.setAttribute('x2', '155'); ivTriV.setAttribute('y2', '38');
+        ivDi.setAttribute('x', '162'); ivDi.setAttribute('y', '82');
+        ivDv.setAttribute('x', '121'); ivDv.setAttribute('y', '132');
+        ivCap.innerHTML = '<strong>Steeper I–V line</strong> ⇒ <strong>Lower Resistance (Slope = 1/2)</strong>';
+      }
+    }
+
+    function updateWireSim() {
+      const lEl = document.getElementById('wire-l-slider');
+      const aEl = document.getElementById('wire-a-slider');
+      if (!lEl || !aEl) return;
+
+      const l = parseFloat(lEl.value);
+      const a = parseFloat(aEl.value);
+      const R = (4 * l) / a;
+
+      document.getElementById('wire-l-val').textContent = `${l} m`;
+      document.getElementById('wire-a-val').textContent = `${a} units`;
+      document.getElementById('wire-r-val').textContent = `${R.toFixed(1)} Ω`;
+
+      const vis = document.getElementById('wire-visual');
+      vis.style.width = `${22 + l * 18}%`;
+      vis.style.height = `${10 + a * 8}px`;
+    }
+
+    function updateSPSim() {
+      const r1El = document.getElementById('sp-r1-slider');
+      const r2El = document.getElementById('sp-r2-slider');
+      if (!r1El || !r2El) return;
+
+      const r1 = parseFloat(r1El.value);
+      const r2 = parseFloat(r2El.value);
+      const rs = r1 + r2;
+      const rp = (r1 * r2) / (r1 + r2);
+
+      document.getElementById('sp-r1-val').textContent = `${r1} Ω`;
+      document.getElementById('sp-r2-val').textContent = `${r2} Ω`;
+      document.getElementById('sp-rs-out').textContent = `${rs.toFixed(2)} Ω`;
+      document.getElementById('sp-rp-out').textContent = `${rp.toFixed(2)} Ω`;
+    }
+
+    /* =======================================================================
+       7. 10-MARK CLASSROOM LED PANEL QUICK TEST
+          - Read-only display of questions & options (no clicking/selecting)
+          - Students write answers in their notebooks
+          - After viewing all 7 questions, "Reveal Detailed Answers" appears
+          - Detailed step-by-step answers reveal ONE BY ONE
+       ======================================================================= */
+    const testQuestions = [
+      {
+        id: 1,
+        marks: 1,
+        type: 'MCQ • Numerical',
+        prompt: 'A current of <strong>0.5 A</strong> flows through the filament of an electric bulb for <strong>20 seconds</strong>. Find the amount of electric charge (Q) that flows through the circuit.',
+        options: ['10 C', '40 C', '20.5 C', '0.025 C'],
+        correctIndex: 0,
+        solution: `
+          <div class="space-y-1">
+            <div><strong>Correct Option:</strong> <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 font-bold">(A) 10 C</span></div>
+            <div><strong>Given:</strong> Current (I) = 0.5 A, &nbsp; Time (t) = 20 s</div>
+            <div><strong>Formula:</strong> Q = I × t &nbsp;<em>[½ Mark]</em></div>
+            <div><strong>Calculation:</strong> Q = 0.5 A × 20 s = <strong>10 C</strong> &nbsp;<em>[½ Mark]</em></div>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        marks: 1,
+        type: 'MCQ • Numerical',
+        prompt: 'How much work (W) is done in moving a charge of <strong>2 C</strong> across two points having a potential difference of <strong>12 V</strong>?',
+        options: ['6 J', '14 J', '24 J', '10 J'],
+        correctIndex: 2,
+        solution: `
+          <div class="space-y-1">
+            <div><strong>Correct Option:</strong> <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 font-bold">(C) 24 J</span></div>
+            <div><strong>Given:</strong> Charge (Q) = 2 C, &nbsp; Potential Difference (V) = 12 V</div>
+            <div><strong>Formula:</strong> W = V × Q &nbsp;<em>[½ Mark]</em></div>
+            <div><strong>Calculation:</strong> W = 12 V × 2 C = <strong>24 J</strong> &nbsp;<em>[½ Mark]</em></div>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        marks: 1,
+        type: 'Assertion & Reasoning',
+        prompt: `
+          <div class="space-y-2 bg-slate-50 dark:bg-slate-800/80 p-4 rounded-xl border border-slate-200 dark:border-slate-700 text-base sm:text-lg">
+            <div><strong>Assertion (A):</strong> Alloys like nichrome are used in electrical heating devices such as electric irons and toasters.</div>
+            <div><strong>Reason (R):</strong> Alloys have higher resistivity than pure metals and do not oxidise (burn) readily at high temperatures.</div>
+          </div>
+        `,
+        options: [
+          'Both A and R are true, and R is the correct explanation of A.',
+          'Both A and R are true, but R is NOT the correct explanation of A.',
+          'A is true, but R is false.',
+          'A is false, but R is true.'
+        ],
+        correctIndex: 0,
+        solution: `
+          <div class="space-y-1">
+            <div><strong>Correct Option:</strong> <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 font-bold">(A) Both A and R are true, and R is the correct explanation of A.</span></div>
+            <div><strong>Explanation:</strong> Because alloys possess higher electrical resistivity and do not burn (oxidise) easily even at high temperatures, they are ideal for heating coils. &nbsp;<em>[1 Mark]</em></div>
+          </div>
+        `
+      },
+      {
+        id: 4,
+        marks: 1,
+        type: '1-Mark Numerical',
+        prompt: 'An electric bulb is connected to a <strong>220 V</strong> source and draws a current of <strong>0.5 A</strong>. Calculate the electric power (P) of the bulb.',
+        options: null,
+        solution: `
+          <div class="space-y-1">
+            <div><strong>Given:</strong> Voltage (V) = 220 V, &nbsp; Current (I) = 0.5 A</div>
+            <div><strong>Formula:</strong> P = V × I &nbsp;<em>[½ Mark]</em></div>
+            <div><strong>Calculation:</strong> P = 220 V × 0.5 A = <strong>110 W</strong> &nbsp;<em>[½ Mark]</em></div>
+          </div>
+        `
+      },
+      {
+        id: 5,
+        marks: 2,
+        type: 'Diagram-Based Numerical (2 Marks)',
+        prompt: `
+          <p class="mb-3">Observe the series circuit diagram showing two resistors <strong>R₁ = 4 Ω</strong> and <strong>R₂ = 6 Ω</strong> connected to a <strong>20 V</strong> battery. Calculate:</p>
+          <div class="bg-white dark:bg-slate-100 border border-slate-200 dark:border-slate-600 rounded-2xl p-3 flex justify-center my-3">
+            <svg viewBox="0 0 440 165" class="w-full max-w-md h-auto">
+              <rect x="45" y="32" width="350" height="105" rx="8" fill="none" stroke="#334155" stroke-width="3" />
+              <!-- R1 -->
+              <rect x="105" y="20" width="80" height="24" fill="#FFFFFF" />
+              <polyline points="105,32 113,22 123,42 133,22 143,42 153,22 163,42 173,22 185,32" fill="none" stroke="#2563EB" stroke-width="3" />
+              <text x="145" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#1E40AF">R₁ = 4 Ω</text>
+              <!-- R2 -->
+              <rect x="245" y="20" width="80" height="24" fill="#FFFFFF" />
+              <polyline points="245,32 253,22 263,42 273,22 283,42 293,22 303,42 313,22 325,32" fill="none" stroke="#2563EB" stroke-width="3" />
+              <text x="285" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#1E40AF">R₂ = 6 Ω</text>
+              <!-- Ammeter -->
+              <circle cx="395" cy="84" r="18" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5" />
+              <text x="395" y="90" text-anchor="middle" font-size="15" font-weight="800" fill="#1D4ED8">A</text>
+              <!-- Battery 20 V -->
+              <rect x="175" y="124" width="54" height="26" fill="#FFFFFF" />
+              <line x1="186" y1="120" x2="186" y2="152" stroke="#DC2626" stroke-width="3" />
+              <line x1="198" y1="128" x2="198" y2="144" stroke="#1E293B" stroke-width="5" />
+              <line x1="210" y1="120" x2="210" y2="152" stroke="#DC2626" stroke-width="3" />
+              <line x1="222" y1="128" x2="222" y2="144" stroke="#1E293B" stroke-width="5" />
+              <text x="204" y="162" text-anchor="middle" font-size="13" font-weight="800" fill="#DC2626">20 V Battery</text>
+            </svg>
+          </div>
+          <p class="text-base font-bold text-indigo-900 dark:text-indigo-300">(a) Total resistance (Rₛ) of the circuit &nbsp;&nbsp; (b) Current (I) shown by the ammeter</p>
+        `,
+        options: null,
+        solution: `
+          <div class="space-y-1.5">
+            <div><strong>(a) Total Resistance (Rₛ):</strong> Since resistors are in series, Rₛ = R₁ + R₂ = 4 Ω + 6 Ω = <strong>10 Ω</strong> &nbsp;<em>[1 Mark]</em></div>
+            <div><strong>(b) Current (I):</strong> By Ohm's Law, I = V / Rₛ = 20 V / 10 Ω = <strong>2 A</strong> &nbsp;<em>[1 Mark]</em></div>
+          </div>
+        `
+      },
+      {
+        id: 6,
+        marks: 2,
+        type: '2-Mark Numerical • Parallel Circuit',
+        prompt: 'Two resistors of <strong>6 Ω</strong> and <strong>3 Ω</strong> are connected in <strong>parallel</strong> across a <strong>6 V</strong> battery. Calculate:<br/><span class="text-indigo-900 dark:text-indigo-300 font-bold">(a) Equivalent resistance (Rₚ) &nbsp;&nbsp; (b) Total current (I) in the circuit</span>',
+        options: null,
+        solution: `
+          <div class="space-y-1.5">
+            <div><strong>(a) Equivalent Resistance (Rₚ):</strong> In parallel, 1/Rₚ = 1/R₁ + 1/R₂ = 1/6 + 1/3 = (1 + 2)/6 = 3/6 = 1/2 &nbsp;⇒&nbsp; <strong>Rₚ = 2 Ω</strong> &nbsp;<em>[1 Mark]</em></div>
+            <div><strong>(b) Total Current (I):</strong> By Ohm's Law, I = V / Rₚ = 6 V / 2 Ω = <strong>3 A</strong> &nbsp;<em>[1 Mark]</em></div>
+          </div>
+        `
+      },
+      {
+        id: 7,
+        marks: 2,
+        type: "2-Mark Numerical • Joule's Law",
+        prompt: 'An electric iron of resistance <strong>20 Ω</strong> draws a current of <strong>2 A</strong>. Calculate the heat energy (H) developed in <strong>10 seconds</strong>.',
+        options: null,
+        solution: `
+          <div class="space-y-1">
+            <div><strong>Given:</strong> Resistance (R) = 20 Ω, &nbsp; Current (I) = 2 A, &nbsp; Time (t) = 10 s</div>
+            <div><strong>Formula (Joule's Law):</strong> H = I² × R × t &nbsp;<em>[1 Mark]</em></div>
+            <div><strong>Calculation:</strong> H = (2)² × 20 × 10 = 4 × 200 = <strong>800 J</strong> &nbsp;<em>[1 Mark]</em></div>
+          </div>
+        `
+      }
+    ];
+
+    let currentTestQ = 0;
+    const viewedTestQuestions = new Set([0]);
+    let inAnswerRevealMode = false;
+    let revealedAnswersCount = 1; // Starts at 1 when "Reveal Detailed Answers" is clicked, increments one-by-one
+
+    function openTestSection() {
+      if (!isTestUnlocked()) {
+        const remaining = topics.length - visitedTopics.size;
+        showToast(`Please revise all 8 topics first! (${remaining} topic${remaining > 1 ? 's' : ''} remaining)`, '🔒');
+        return;
+      }
+
+      document.getElementById('revision-view').classList.add('hidden');
+      document.getElementById('test-view').classList.remove('hidden');
+      renderNavigation();
+
+      if (inAnswerRevealMode) {
+        renderStepByStepAnswers();
+      } else {
+        renderTestQuestion(currentTestQ);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderTestQuestion(qIdx) {
+      currentTestQ = qIdx;
+      viewedTestQuestions.add(qIdx);
+      inAnswerRevealMode = false;
+
+      const q = testQuestions[qIdx];
+      const container = document.getElementById('test-question-container');
+      document.getElementById('test-answers-container').classList.add('hidden');
+      container.classList.remove('hidden');
+
+      const allQuestionsViewed = viewedTestQuestions.size === testQuestions.length;
+
+      container.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-9 space-y-6 fade-in transition-colors">
+          <!-- Question Meta Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-2">
+              <span class="px-3.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-bold text-xs sm:text-sm">Question ${qIdx + 1} of ${testQuestions.length}</span>
+              <span class="px-3.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-bold text-xs sm:text-sm">${q.type}</span>
+            </div>
+            <span class="px-3.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-bold text-xs sm:text-sm">${q.marks} Mark${q.marks > 1 ? 's' : ''}</span>
+          </div>
+
+          <!-- Question Number Navigator Pills -->
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              ${testQuestions.map((_, i) => `
+                <button onclick="renderTestQuestion(${i})" class="w-9 h-9 rounded-full text-sm font-bold transition cursor-pointer ${
+                  i === qIdx
+                    ? 'bg-indigo-600 text-white ring-4 ring-indigo-100 dark:ring-indigo-900/50'
+                    : viewedTestQuestions.has(i)
+                      ? 'bg-emerald-500 text-white'
+                      : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700'
+                }">${i + 1}</button>
+              `).join('')}
+            </div>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              Viewed: ${viewedTestQuestions.size} / ${testQuestions.length} Questions
+            </span>
+          </div>
+
+          <!-- Large Classroom LED-Friendly Question Display -->
+          <div class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white leading-relaxed">
+            <span class="text-indigo-600 dark:text-amber-400 font-extrabold mr-1">Q${q.id}.</span> ${q.prompt}
+          </div>
+
+          <!-- Read-Only Options Display (For MCQs / Assertion-Reasoning) OR Notebook Prompt -->
+          ${q.options ? `
+            <div class="grid sm:grid-cols-2 gap-3.5 pt-1">
+              ${q.options.map((opt, optIdx) => `
+                <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-800/70 flex items-center gap-3.5 select-text">
+                  <span class="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 flex items-center justify-center shrink-0 text-sm font-extrabold">
+                    ${String.fromCharCode(65 + optIdx)}
+                  </span>
+                  <span class="text-base sm:text-lg text-slate-800 dark:text-slate-100 font-medium">${opt}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/35 border border-indigo-200 dark:border-indigo-800/60 flex items-center gap-3 text-sm sm:text-base text-indigo-900 dark:text-indigo-200">
+              <span class="text-xl">📓</span>
+              <span>Write <strong>Given</strong>, <strong>Formula</strong>, and <strong>Step-by-Step Calculation</strong> neatly in your notebook.</span>
+            </div>
+          `}
+
+          <!-- Navigation Footer -->
+          <div class="pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <button onclick="renderTestQuestion(${qIdx - 1})" ${qIdx === 0 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+              ← Previous Question
+            </button>
+
+            ${qIdx < testQuestions.length - 1 ? `
+              <button onclick="renderTestQuestion(${qIdx + 1})" class="px-6 py-3 rounded-xl bg-indigo-600 text-white font-bold text-sm sm:text-base shadow hover:bg-indigo-700 transition cursor-pointer">
+                Next Question →
+              </button>
+            ` : allQuestionsViewed ? `
+              <button onclick="startAnswerReveal()" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-display font-extrabold text-sm sm:text-base shadow-lg hover:scale-105 transition cursor-pointer flex items-center gap-2">
+                <span>✨ Reveal Detailed Answers</span>
+              </button>
+            ` : `
+              <button onclick="goToUnviewedQuestion()" class="px-6 py-3 rounded-xl bg-amber-500 text-indigo-950 font-bold text-sm shadow hover:bg-amber-400 transition cursor-pointer">
+                View Remaining Questions First →
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function goToUnviewedQuestion() {
+      for (let i = 0; i < testQuestions.length; i++) {
+        if (!viewedTestQuestions.has(i)) {
+          showToast(`Showing Question ${i + 1} so students can complete all questions first.`, '📘');
+          renderTestQuestion(i);
+          return;
+        }
+      }
+    }
+
+    function startAnswerReveal() {
+      inAnswerRevealMode = true;
+      revealedAnswersCount = 1; // Reveal Answer 1 first, then one by one on click
+      document.getElementById('test-subtitle').textContent = 'Detailed Step-by-Step Answer Key — Click "Reveal Next Answer" to discuss each solution one by one.';
+      renderStepByStepAnswers();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function revealNextAnswer() {
+      if (revealedAnswersCount < testQuestions.length) {
+        revealedAnswersCount++;
+        renderStepByStepAnswers();
+        setTimeout(() => {
+          const newestCard = document.getElementById(`answer-card-${revealedAnswersCount}`);
+          if (newestCard) newestCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 80);
+      }
+    }
+
+    function revealAllAnswers() {
+      revealedAnswersCount = testQuestions.length;
+      renderStepByStepAnswers();
+    }
+
+    function backToQuestions() {
+      inAnswerRevealMode = false;
+      document.getElementById('test-subtitle').textContent = 'Read each question carefully and write your answers in your notebook. Detailed step-by-step answers can be revealed after viewing all 7 questions.';
+      renderTestQuestion(0);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderStepByStepAnswers() {
+      document.getElementById('test-question-container').classList.add('hidden');
+      const answersBox = document.getElementById('test-answers-container');
+      answersBox.classList.remove('hidden');
+
+      const visibleQuestions = testQuestions.slice(0, revealedAnswersCount);
+      const hasMore = revealedAnswersCount < testQuestions.length;
+
+      answersBox.innerHTML = `
+        <!-- Top Control Bar -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-bold text-xs sm:text-sm">
+              Revealed: ${revealedAnswersCount} of ${testQuestions.length} Answers
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="backToQuestions()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+              ← Back to Questions
+            </button>
+            ${hasMore ? `
+              <button onclick="revealAllAnswers()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">
+                Reveal All (${testQuestions.length})
+              </button>
+            ` : ''}
+          </div>
+        </div>
+
+        <!-- Revealed Step-by-Step Answer Cards -->
+        <div class="space-y-5">
+          ${visibleQuestions.map((q) => `
+            <div id="answer-card-${q.id}" class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-emerald-200 dark:border-emerald-800/70 p-6 sm:p-7 shadow-sm space-y-4 fade-in">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                <span class="font-display font-extrabold text-lg text-slate-900 dark:text-white">
+                  Answer ${q.id} <span class="text-xs font-sans font-semibold text-slate-500 dark:text-slate-400 ml-1">(${q.type})</span>
+                </span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
+                  ${q.marks} Mark${q.marks > 1 ? 's' : ''}
+                </span>
+              </div>
+
+              <!-- Original Question Reference -->
+              <div class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+                <strong class="text-slate-900 dark:text-white">Q${q.id}.</strong> ${q.prompt}
+              </div>
+
+              <!-- Step-by-Step Detailed Solution Box -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/60 text-sm sm:text-base text-slate-800 dark:text-slate-100">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-400 mb-2">
+                  ✅ Step-by-Step Solution
+                </div>
+                ${q.solution}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Bottom Action: Reveal Next Answer One-by-One -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+          ${hasMore ? `
+            <div class="text-sm font-medium text-slate-600 dark:text-slate-300">
+              Ready for the next solution?
+            </div>
+            <button onclick="revealNextAnswer()" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-display font-extrabold text-sm sm:text-base shadow-lg hover:scale-105 transition cursor-pointer flex items-center gap-2">
+              <span>Reveal Next Answer (Q${revealedAnswersCount + 1})</span> <span>→</span>
+            </button>
+          ` : `
+            <div class="text-sm sm:text-base font-bold text-emerald-700 dark:text-emerald-400">
+              🎉 All 7 detailed step-by-step answers have been revealed!
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="backToQuestions()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm shadow hover:bg-indigo-700 transition cursor-pointer">
+                🔄 Restart Class Test
+              </button>
+              <button onclick="selectTopic(0)" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                📘 Back to Revision
+              </button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
